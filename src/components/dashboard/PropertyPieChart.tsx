@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import clsx from 'clsx';
 import { motion } from 'framer-motion';
@@ -28,9 +27,7 @@ export function PropertyPieChart({ period, onPeriodChange, data }: PropertyPieCh
     };
 
     // Calculate total for percentages if needed, though Recharts handles slices automatically
-    const totalIncome = useMemo(() => data.reduce((sum, item) => sum + item.income, 0), [data]);
-
-    const CustomTooltip = ({ active, payload }: any) => {
+const CustomTooltip = ({ active, payload }: any) => {
         if (active && payload && payload.length) {
             const data = payload[0].payload;
             return (
